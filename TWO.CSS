@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+
+/* ===== ОСНОВА ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #e8dcc4;
+    color: #302319;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.55;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+
+header {
+    background: #281c14;
+    border-bottom: 2px solid #a9824e;
+    padding: 17px 4%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+nav a {
+    color: #e8d7b9;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #c79e60;
+}
+
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+
+.title {
+    min-height: 690px;
+    padding: 85px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(rgba(35, 24, 16, 0.73),
+            rgba(35, 24, 16, 0.86)),
+        url("History2.png") center 45% / cover no-repeat;
+
+    color: #f0dfc1;
+    border-bottom: 4px solid #a9824e;
+}
+
+.title>p:first-child {
+    color: #d0a66b;
+    font-size: 30px;
+    letter-spacing: 9px;
+    margin-bottom: 18px;
+}
+
+.title h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6.5vw, 82px);
+    line-height: 1.08;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.title h1::after {
+    content: "";
+    display: block;
+    width: 150px;
+    height: 2px;
+    background: #c49a5c;
+    margin: 28px auto;
+}
+
+.title>p:nth-of-type(2) {
+    color: #d8c09b;
+    font-size: 28px;
+    font-style: italic;
+}
+
+.title img {
+    display: none;
+}
+
+.title>p:last-of-type {
+    max-width: 850px;
+    margin-top: 22px;
+    color: #e7d7bb;
+    font-size: 25px;
+}
+
+.button {
+    margin-top: 30px;
+    padding: 14px 36px;
+    border: 1px solid #c49a5c;
+    background: rgba(40, 28, 18, 0.4);
+    transition: 0.3s;
+}
+
+.button a {
+    color: #f0dfc1;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+}
+
+.button:hover {
+    background: #a9824e;
+    transform: translateY(-3px);
+}
+
+/* ===== ОБЩИЕ РАЗДЕЛЫ ===== */
+
+section:not(.title) {
+    padding: 55px 9%;
+    scroll-margin-top: 85px;
+    border-bottom: 1px solid #bca17b;
+}
+
+section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+    color: #49301e;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    background: #a9824e;
+    margin-top: 17px;
+}
+
+section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    margin: 25px 0 12px;
+}
+
+section p {
+    max-width: 100%;
+    margin: 15px 0;
+    text-align: left;
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+/* ===== ИЗОБРАЖЕНИЯ ===== */
+
+section:not(.title) img {
+    width: 48%;
+    max-width: 580px;
+    height: 340px;
+    object-fit: cover;
+    float: right;
+    margin: 0 0 25px 40px;
+    padding: 7px;
+    background: #f2e5ce;
+    border: 1px solid #a9824e;
+    box-shadow: 0 7px 18px rgba(40, 25, 12, 0.2);
+}
+
+/* ===== ИСТОРИЯ ===== */
+
+.history {
+    background: #f0e6d3;
+    min-height: 440px;
+}
+
+.history::before {
+    content: "01 / ІСТОРИЧНІ ВИТОКИ";
+    display: block;
+    color: #9b7546;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+/* ===== ПРОИЗВОДСТВО ===== */
+
+.production {
+    background: #dfceb0;
+    min-height: 440px;
+}
+
+.production::before {
+    content: "02 / ПРОМИСЛОВІСТЬ";
+    display: block;
+    color: #9b7546;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.production img {
+    float: left !important;
+    margin: 0 40px 25px 0 !important;
+}
+
+.production ul,
+.values ul {
+    margin: 15px 0 20px 30px;
+}
+
+.production li,
+.values li {
+    margin-bottom: 7px;
+    font-size: 23px;
+}
+
+/* ===== ЮЗІВКА ===== */
+
+.usage {
+    background: #f0e6d3;
+    min-height: 440px;
+}
+
+.usage::before {
+    content: "03 / МІСТО ТА ЛЮДИ";
+    display: block;
+    color: #9b7546;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+/* ===== ЗНАЧЕНИЕ ===== */
+
+.values {
+    background: #dfceb0;
+    min-height: 440px;
+}
+
+.values::before {
+    content: "04 / ІСТОРИЧНА СПАДЩИНА";
+    display: block;
+    color: #9b7546;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.values img {
+    float: left !important;
+    margin: 0 40px 25px 0 !important;
+}
+
+/* ===== ВЫВОД ===== */
+
+.conclusion {
+    background: #493525;
+    color: #ead9bb;
+    min-height: 390px;
+}
+
+.conclusion h2 {
+    color: #f0dfc1;
+}
+
+.conclusion h2::after {
+    background: #c49a5c;
+}
+
+.conclusion img {
+    width: 42% !important;
+    height: 270px !important;
+}
+
+/* ===== ПОДВАЛ ===== */
+
+footer {
+    clear: both;
+    background: #281c14;
+    color: #e8d7b9;
+    padding: 45px 8% 20px;
+    text-align: center;
+    border-top: 4px solid #a9824e;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+footer ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    flex-wrap: wrap;
+    list-style: none;
+    margin-bottom: 35px;
+}
+
+footer li {
+    width: 140px;
+}
+
+footer img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+footer li p {
+    font-size: 20px;
+}
+
+footer>p {
+    border-top: 1px solid #725637;
+    padding-top: 18px;
+    color: #c4ae8d;
+    font-size: 17px;
+}
+
+/* ===== АДАПТАЦИЯ ===== */
+
+@media (max-width: 850px) {
+
+    header {
+        position: relative;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    section:not(.title) {
+        padding: 40px 6%;
+    }
+
+    section:not(.title) img,
+    .production img,
+    .values img,
+    .conclusion img {
+        float: none !important;
+        display: block;
+        width: 100% !important;
+        max-width: 100%;
+        height: 280px !important;
+        margin: 20px auto !important;
+    }
+
+    section p {
+        font-size: 21px;
+    }
+
+    .title {
+        min-height: 570px;
+        padding: 60px 5%;
+    }
+
+    footer ul {
+        gap: 30px;
+    }
+}
